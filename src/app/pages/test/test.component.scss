@@ -1,0 +1,90 @@
+.wrap { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+
+.sub{ color: rgba(15,23,42,0.60); }
+
+.q{
+  margin-top: 14px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(15,23,42,0.10);
+  box-shadow: 0 16px 30px rgba(15,23,42,0.05);
+}
+
+.q.correct{ border-color: rgba(22,163,74,0.35); box-shadow: 0 0 0 4px rgba(22,163,74,0.10); }
+.q.wrong{ border-color: rgba(220,38,38,0.35); box-shadow: 0 0 0 4px rgba(220,38,38,0.10); }
+
+.qhead{ display: flex; justify-content: space-between; color: rgba(15,23,42,0.65); }
+.prompt{ margin-top: 8px; font-weight: 900; }
+
+.mcq label, .tf label{
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-top: 10px;
+  color: rgba(15,23,42,0.85);
+}
+
+.fill input{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(15,23,42,0.14);
+  outline: none;
+  background: rgba(255,255,255,0.92);
+  margin-top: 10px;
+}
+.fill input:focus{
+  border-color: rgba(79,70,229,0.55);
+  box-shadow: 0 0 0 4px rgba(79,70,229,0.12);
+}
+
+.explain{
+  margin-top: 12px;
+  color: rgba(15,23,42,0.70);
+}
+
+.actions{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+button{
+  appearance: none;
+  border: 1px solid rgba(15,23,42,0.14);
+  background: white;
+  color: #0f172a;
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  transition: transform .04s ease, box-shadow .12s ease, border-color .12s ease;
+}
+button:hover{
+  box-shadow: 0 10px 20px rgba(15,23,42,0.08);
+  border-color: rgba(15,23,42,0.22);
+}
+button:active{ transform: translateY(1px); }
+button:disabled{ opacity: 0.55; cursor: not-allowed; box-shadow: none; }
+
+button.primary{
+  background: linear-gradient(180deg, #4f46e5, #4338ca);
+  color: white;
+  border-color: transparent;
+}
+button.primary:hover{
+  box-shadow: 0 14px 28px rgba(79,70,229,0.22);
+}
+
+.result{
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 18px;
+  background: rgba(255,255,255,0.88);
+  border: 1px solid rgba(15,23,42,0.10);
+  box-shadow: 0 16px 30px rgba(15,23,42,0.05);
+}
+
+.msg{ font-weight: 900; color: #0f172a; }

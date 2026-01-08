@@ -1,0 +1,24 @@
+<div class="wrap">
+    <h1>French Vocab Trainer</h1>
+    <p class="sub">Login with a username. Your progress is saved locally in this browser.</p>
+  
+    <label>
+      Username
+      <input [(ngModel)]="username" placeholder="e.g., alex" />
+    </label>
+  
+    <div class="styles">
+      <div class="style"
+           *ngFor="let s of styles"
+           [class.selected]="learningStyle === s.key"
+           (click)="learningStyle = s.key">
+        <div class="title">{{ s.label }}</div>
+        <div class="desc">{{ s.desc }}</div>
+      </div>
+    </div>
+  
+    <button class="primary" (click)="loginOrCreate()">Enter</button>
+  
+    <div class="error" *ngIf="error">{{ error }}</div>
+  </div>
+  

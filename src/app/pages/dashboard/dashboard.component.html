@@ -1,0 +1,23 @@
+<div class="wrap" *ngIf="auth.currentUser as u">
+    <h2>Dashboard</h2>
+    <p class="sub">
+      Complete a chapter and take its test. Score <b>≥ 70%</b> to unlock the next chapter.
+    </p>
+  
+    <div class="grid">
+      <div class="card" *ngFor="let c of chapters" [class.locked]="!isUnlocked(c.id)">
+        <div class="top">
+          <div class="title">Chapter {{ c.id }} — {{ c.title }}</div>
+          <div class="lock" *ngIf="!isUnlocked(c.id)">🔒 Locked</div>
+          <div class="lock" *ngIf="isUnlocked(c.id)">✅ Unlocked</div>
+        </div>
+        <div class="goal">{{ c.goal }}</div>
+  
+        <div class="actions">
+          <button class="primary" (click)="openChapter(c.id)" [disabled]="!isUnlocked(c.id)">Open lesson</button>
+          <button class="primary" (click)="openTest(c.id)" [disabled]="!isUnlocked(c.id)">Take test</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  

@@ -1,0 +1,10 @@
+.wrap { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+.sub { opacity: 0.85; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 12px; }
+.card { border: 1px solid #ddd; border-radius: 14px; padding: 12px; background: #fff; }
+.title { font-weight: 800; margin-bottom: 6px; }
+.fc { margin-top: 8px; opacity: 0.85; }
+.big { margin-top: 12px; }
+table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+th, td { border-top: 1px solid #eee; padding: 8px; text-align: left; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }

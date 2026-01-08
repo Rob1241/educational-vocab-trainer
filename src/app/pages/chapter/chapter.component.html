@@ -1,0 +1,108 @@
+<div class="wrap" *ngIf="chapter as c">
+    <h2>Chapter {{ c.id }} — {{ c.title }}</h2>
+  
+    <div class="box">
+      <h3>Lesson ({{ style }})</h3>
+      <ul>
+        <li *ngFor="let line of c.theory[style]">{{ line }}</li>
+      </ul>
+    </div>
+  
+    <div class="box">
+      <h3>Vocabulary list</h3>
+      <div class="vocab">
+        <div class="row head">
+          <div>French (FR)</div>
+          <div>English (EN)</div>
+          <div>Audio</div>
+        </div>
+  
+        <div class="row" *ngFor="let v of c.vocab">
+          <div class="el">
+            {{ v.el }} <span class="note" *ngIf="v.note">({{ v.note }})</span>
+          </div>
+          <div>{{ v.en }}</div>
+          <div class="aud">
+            <button class="btn" (click)="speak(v.el)">Speak FR</button>
+            <button class="btn" (click)="speakEnglish(v.en)">Speak EN</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <!-- ===== Kinesthetic: Drag & Drop ===== -->
+    <div class="box" *ngIf="style === 'kinesthetic'">
+      <div class="k-head">
+        <div>
+          <h3>Kinesthetic: Drag & Drop matching</h3>
+          <p class="sub">Drag the French words onto the correct English meanings. Then click “Check”.</p>
+        </div>
+  
+        <div class="k-actions">
+          <button class="btn primary" (click)="checkMatches()">Check</button>
+          <button class="btn" (click)="resetGame()">Reset</button>
+        </div>
+      </div>
+  
+      <div class="k-grid" cdkDropListGroup>
+        <!-- Left: draggable pool -->
+        <div class="k-col">
+          <div class="k-title">French words</div>
+  
+          <div
+            class="pool"
+            cdkDropList
+            id="pool"
+            [cdkDropListData]="frPool"
+            [cdkDropListConnectedTo]="connectedDropIds"
+            (cdkDropListDropped)="dropOnPool($event)"
+          >
+            <div
+              class="chip"
+              *ngFor="let item of frPool"
+              cdkDrag
+            >
+              <span class="chip-main">{{ item.el }}</span>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Right: targets -->
+        <div class="k-col">
+          <div class="k-title">English meanings</div>
+  
+          <div class="targets">
+            <div class="target" *ngFor="let t of targets; let i = index"
+                 [class.ok]="checked && t.isCorrect === true"
+                 [class.bad]="checked && t.isCorrect === false">
+              <div class="target-label">{{ t.en }}</div>
+  
+              <div
+                class="slot"
+                cdkDropList
+                [id]="'target-' + i"
+                [cdkDropListData]="t.slot"
+                [cdkDropListConnectedTo]="connectedDropIds"
+                (cdkDropListDropped)="dropOnTarget($event, i)"
+              >
+                <div class="chip placed" *ngFor="let item of t.slot" cdkDrag>
+                  <span class="chip-main">{{ item.el }}</span>
+                </div>
+                <div class="placeholder" *ngIf="t.slot.length === 0">Drop here</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+  
+      <div class="result" *ngIf="checked">
+        <b>Score:</b> {{ correctCount }} / {{ totalCount }}
+        <span class="muted"> (saved to stats)</span>
+      </div>
+    </div>
+  
+    <div class="footer">
+      <a [routerLink]="['/test', c.id]">Go to test →</a>
+    </div>
+  </div>
+  

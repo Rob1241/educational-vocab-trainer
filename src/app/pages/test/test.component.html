@@ -1,0 +1,95 @@
+<div class="wrap">
+    <h2>Test — Chapter {{ chapterId }}</h2>
+    <p class="sub">
+      Answer all questions. After submitting, correct and incorrect answers will be highlighted.
+    </p>
+  
+    <div
+      class="q"
+      *ngFor="let q of questions; let i = index"
+      [class.correct]="isCorrect(q) === true"
+      [class.wrong]="isCorrect(q) === false"
+    >
+      <div class="qhead">
+        <div class="num">Q{{ i + 1 }}</div>
+        <div class="pts">{{ q.points }} pt</div>
+      </div>
+  
+      <div class="prompt">{{ q.prompt }}</div>
+  
+      <!-- MULTIPLE CHOICE -->
+      <div *ngIf="q.type === 'mcq'" class="mcq">
+        <label *ngFor="let opt of q.options; let oi = index">
+          <input
+            type="radio"
+            [name]="q.id"
+            [disabled]="submitted"
+            [checked]="answers[q.id] === oi"
+            (change)="answers[q.id] = oi"
+          />
+          {{ opt }}
+        </label>
+      </div>
+  
+      <!-- TRUE / FALSE -->
+      <div *ngIf="q.type === 'truefalse'" class="tf">
+        <label>
+          <input
+            type="radio"
+            [name]="q.id"
+            [disabled]="submitted"
+            [checked]="answers[q.id] === true"
+            (change)="answers[q.id] = true"
+          />
+          True
+        </label>
+  
+        <label>
+          <input
+            type="radio"
+            [name]="q.id"
+            [disabled]="submitted"
+            [checked]="answers[q.id] === false"
+            (change)="answers[q.id] = false"
+          />
+          False
+        </label>
+      </div>
+  
+      <!-- FILL IN THE BLANK -->
+      <div *ngIf="q.type === 'fill'" class="fill">
+        <input
+          type="text"
+          [disabled]="submitted"
+          [(ngModel)]="answers[q.id]"
+          placeholder="Type your answer..."
+        />
+      </div>
+  
+      <!-- EXPLANATION -->
+      <div class="explain" *ngIf="submitted">
+        <b>{{ isCorrect(q) ? 'Correct' : 'Incorrect' }}.</b>
+        {{ q.explanation }}
+      </div>
+    </div>
+  
+    <div class="actions">
+      <button (click)="submit()" [disabled]="submitted">
+        Submit test
+      </button>
+      <button type="button" (click)="goDashboard()">Back to dashboard</button>
+    </div>
+  
+    <div class="result" *ngIf="submitted">
+      <h3>Result</h3>
+      <p>
+        <b>Score:</b> {{ score }} / {{ maxScore }} ({{ percent }}%)
+      </p>
+      <p class="msg">{{ message }}</p>
+  
+      <p class="hint" *ngIf="percent < 70">
+        Tip: Review the lesson and try again.
+      </p>
+    </div>
+  </div>
+  

@@ -1,0 +1,13 @@
+<nav class="nav">
+    <div class="inner">
+      <div class="brand" (click)="router.navigateByUrl('/dashboard')">French Vocab Trainer</div>
+  
+      <div class="links" *ngIf="auth.currentUser as u">
+        <span class="user">User: <b>{{ u.username }}</b> • Style: <b>{{ u.learningStyle }}</b></span>
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a routerLink="/stats" routerLinkActive="active">Stats</a>
+        <button (click)="logout()">Logout</button>
+      </div>
+    </div>
+  </nav>
+  

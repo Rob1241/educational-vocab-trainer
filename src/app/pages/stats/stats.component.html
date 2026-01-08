@@ -1,0 +1,42 @@
+<div class="wrap" *ngIf="auth.currentUser as u">
+    <h2>Progress statistics</h2>
+    <p class="sub">Saved locally for user: <b>{{ u.username }}</b></p>
+  
+    <div class="grid">
+      <div class="card" *ngFor="let ch of [1,2,3]">
+        <div class="title">Chapter {{ ch }}</div>
+        <div>Views: <b>{{ data.viewsByChapter[ch] || 0 }}</b></div>
+        <div>Test attempts: <b>{{ attemptsCount(ch) }}</b></div>
+        <div>Best score: <b>{{ bestPercent(ch) }}%</b></div>
+        <div class="fc">
+          Flashcards — known: <b>{{ data.flashcardStatsByChapter[ch]?.known || 0 }}</b>,
+          unknown: <b>{{ data.flashcardStatsByChapter[ch]?.unknown || 0 }}</b>
+        </div>
+      </div>
+    </div>
+  
+    <div class="card big">
+      <div class="title">Attempt history (latest first)</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Chapter</th>
+            <th>Score</th>
+            <th>Percent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <ng-container *ngFor="let ch of [1,2,3]">
+            <tr *ngFor="let a of data.attemptsByChapter[ch]">
+              <td>{{ a.attemptedAtIso | date:'medium' }}</td>
+              <td>{{ a.chapterId }}</td>
+              <td>{{ a.score }} / {{ a.maxScore }}</td>
+              <td><b>{{ a.percent }}%</b></td>
+            </tr>
+          </ng-container>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  
